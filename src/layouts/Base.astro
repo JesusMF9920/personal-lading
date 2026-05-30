@@ -1,0 +1,83 @@
+---
+// Layout base: <head> (meta/OG/fuentes), anti-FOUC del tema, y el slot.
+import "~/styles/global.css";
+// Fuentes self-hosted (Fontsource). JetBrains Mono se importa SOLO en la
+// terminal para que no entre al bundle global del sitio.
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/space-mono/400.css";
+import "@fontsource/space-mono/700.css";
+import { siteConfig } from "~/data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = siteConfig.meta.title,
+  description = siteConfig.meta.description,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(siteConfig.meta.ogImage, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="es" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <meta
+      name="theme-color"
+      content="#f3ece0"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#2a211a"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- Anti-FOUC: aplica el tema antes del primer paint. -->
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem("wf-theme");
+          if (!t) {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      import "~/lib/main";
+    </script>
+  </body>
+</html>
