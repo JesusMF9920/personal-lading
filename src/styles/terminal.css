@@ -1,0 +1,402 @@
+/* ===========================================================
+   TERMINAL OVERLAY ("modo dev") — namespaced .tm- / #terminal
+   El DOM se inyecta por JS, así que este CSS es GLOBAL (no scoped).
+   Convive con el sitio cálido sin colisionar.
+   =========================================================== */
+#terminal {
+  --tbg: #060a06;
+  --tpanel: #0a0f0a;
+  --tfg: #b8f5c0;
+  --tdim: #4f7a55;
+  --tacc: #4af626;
+  --twarn: #ffd23f;
+  --tpink: #ff4d8d;
+  --tglow: 0 0 6px rgba(74, 246, 38, 0.55);
+  --tscan: rgba(74, 246, 38, 0.04);
+  --tline: color-mix(in srgb, var(--tacc) 24%, transparent);
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: none;
+  flex-direction: column;
+  padding: clamp(0px, 2vw, 24px);
+  background:
+    radial-gradient(
+      120% 110% at 50% 0%,
+      color-mix(in srgb, var(--tacc) 5%, transparent),
+      transparent 55%
+    ),
+    var(--tbg);
+  color: var(--tfg);
+  font-family: "JetBrains Mono Variable", ui-monospace, monospace;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+#terminal[data-tt="amber"] {
+  --tbg: #100a02;
+  --tpanel: #140d03;
+  --tfg: #ffd9a0;
+  --tdim: #9a7038;
+  --tacc: #ffb000;
+  --twarn: #7fd6ff;
+  --tpink: #ff6b6b;
+  --tglow: 0 0 6px rgba(255, 176, 0, 0.5);
+  --tscan: rgba(255, 176, 0, 0.045);
+}
+#terminal.open {
+  display: flex;
+  animation: tmPowerOn 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+#terminal.closing {
+  animation: tmPowerOff 0.35s ease-in forwards;
+}
+@keyframes tmPowerOn {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.004) scaleX(1);
+    filter: brightness(3);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleY(0.02) scaleX(1.02);
+    filter: brightness(2);
+  }
+  60% {
+    transform: scaleY(1) scaleX(1);
+    filter: brightness(1.4);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes tmPowerOff {
+  0% {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  55% {
+    transform: scaleY(0.02);
+    filter: brightness(2.4);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.003) scaleX(1.4);
+    filter: brightness(4);
+    opacity: 0;
+  }
+}
+#terminal ::selection {
+  background: var(--tacc);
+  color: var(--tbg);
+}
+
+#terminal .tm-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2px,
+    var(--tscan) 3px,
+    var(--tscan) 3px
+  );
+  mix-blend-mode: screen;
+}
+#terminal .tm-vig {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: inset 0 0 170px 28px rgba(0, 0, 0, 0.82);
+  background: radial-gradient(
+    130% 120% at 50% 50%,
+    transparent 55%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+#terminal .tm-win {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--tline);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tpanel) 92%, transparent);
+  box-shadow:
+    0 30px 80px -30px rgba(0, 0, 0, 0.9),
+    var(--tglow);
+  overflow: hidden;
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+#terminal .tm-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--tline);
+  background: color-mix(in srgb, var(--tacc) 6%, transparent);
+  flex-shrink: 0;
+}
+#terminal .tm-dots {
+  display: flex;
+  gap: 7px;
+}
+#terminal .tm-dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+#terminal .tm-dots .r {
+  background: #ff5f57;
+}
+#terminal .tm-dots .y {
+  background: #febc2e;
+}
+#terminal .tm-dots .g {
+  background: #28c840;
+}
+#terminal .tm-dots .r.tm-exit-dot {
+  cursor: pointer;
+}
+#terminal .tm-path {
+  color: var(--tdim);
+  font-size: 12.5px;
+}
+#terminal .tm-path b {
+  color: var(--tacc);
+  font-weight: 500;
+}
+#terminal .tm-bar .tm-right {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+#terminal .tm-bar button {
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--tdim);
+  background: transparent;
+  border: 1px solid var(--tline);
+  border-radius: 5px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+#terminal .tm-bar button:hover {
+  color: var(--tacc);
+  border-color: var(--tacc);
+  box-shadow: var(--tglow);
+}
+#terminal .tm-bar .tm-exit:hover {
+  color: var(--tpink);
+  border-color: var(--tpink);
+  box-shadow: none;
+}
+
+#terminal .tm-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px clamp(14px, 3vw, 30px) 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tdim) transparent;
+  text-shadow: 0 0 1px color-mix(in srgb, var(--tacc) 30%, transparent);
+}
+#terminal .tm-body::-webkit-scrollbar {
+  width: 9px;
+}
+#terminal .tm-body::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--tacc) 30%, transparent);
+  border-radius: 9px;
+}
+#terminal .tm-row {
+  margin: 1px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+#terminal .tm-muted {
+  color: var(--tdim);
+}
+#terminal .tm-acc {
+  color: var(--tacc);
+}
+#terminal .tm-warn {
+  color: var(--twarn);
+}
+#terminal .tm-pink {
+  color: var(--tpink);
+}
+#terminal .tm-b {
+  font-weight: 700;
+}
+#terminal .tm-ok::before {
+  content: "[ OK ] ";
+  color: var(--tacc);
+}
+#terminal .tm-banner {
+  color: var(--tacc);
+  text-shadow: var(--tglow);
+  font-weight: 700;
+  line-height: 1.3;
+}
+#terminal a.tm-link {
+  color: var(--tacc);
+  text-decoration: none;
+  border-bottom: 1px dotted color-mix(in srgb, var(--tacc) 60%, transparent);
+}
+#terminal a.tm-link:hover {
+  background: var(--tacc);
+  color: var(--tbg);
+}
+#terminal .tm-block {
+  border: 1px solid var(--tline);
+  border-radius: 7px;
+  padding: 11px 15px;
+  margin: 7px 0 11px;
+  background: color-mix(in srgb, var(--tacc) 3.5%, transparent);
+}
+#terminal .tm-kv {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 2px 14px;
+}
+#terminal .tm-kv .k {
+  color: var(--tdim);
+}
+#terminal .tm-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 22px;
+}
+#terminal .tm-bar2 {
+  display: inline-block;
+  color: var(--tacc);
+  letter-spacing: -1px;
+}
+#terminal .tm-barbg {
+  color: color-mix(in srgb, var(--tacc) 22%, transparent);
+}
+@media (max-width: 620px) {
+  #terminal .tm-grid2 {
+    grid-template-columns: 1fr;
+  }
+  #terminal .tm-kv {
+    grid-template-columns: 92px 1fr;
+  }
+}
+
+#terminal .tm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px clamp(14px, 3vw, 30px) 0;
+  flex-shrink: 0;
+}
+#terminal .tm-chips .lbl {
+  color: var(--tdim);
+  font-size: 12px;
+  align-self: center;
+}
+#terminal .tm-chip {
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--tfg);
+  background: color-mix(in srgb, var(--tacc) 6%, transparent);
+  border: 1px solid var(--tline);
+  border-radius: 6px;
+  padding: 4px 10px;
+  transition: 0.15s;
+}
+#terminal .tm-chip:hover {
+  color: var(--tbg);
+  background: var(--tacc);
+  box-shadow: var(--tglow);
+}
+
+#terminal .tm-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 12px clamp(14px, 3vw, 30px) 16px;
+  border-top: 1px solid var(--tline);
+}
+#terminal .tm-prompt {
+  color: var(--tacc);
+  white-space: nowrap;
+  font-weight: 500;
+}
+#terminal .tm-prompt .at,
+#terminal .tm-prompt .d {
+  color: var(--tdim);
+}
+#terminal .tm-prompt .h {
+  color: var(--twarn);
+}
+#terminal .tm-mirror {
+  white-space: pre;
+}
+#terminal .tm-caret {
+  display: inline-block;
+  width: 9px;
+  height: 1.15em;
+  background: var(--tacc);
+  vertical-align: -0.2em;
+  box-shadow: var(--tglow);
+  animation: tmBlink 1.05s steps(1) infinite;
+}
+@keyframes tmBlink {
+  50% {
+    opacity: 0;
+  }
+}
+#terminal .tm-hidden {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+}
+#terminal .tm-input .tm-hint {
+  margin-left: auto;
+  color: var(--tdim);
+  font-size: 11.5px;
+}
+
+#terminal .tm-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  padding: 5px 14px;
+  font-size: 11.5px;
+  border-top: 1px solid var(--tline);
+  background: color-mix(in srgb, var(--tacc) 9%, transparent);
+  color: var(--tdim);
+}
+#terminal .tm-status .mode {
+  background: var(--tacc);
+  color: var(--tbg);
+  padding: 1px 8px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+#terminal .tm-status .sp {
+  margin-left: auto;
+}
+@media (max-width: 600px) {
+  #terminal .tm-input .tm-hint {
+    display: none;
+  }
+}
