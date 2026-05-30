@@ -1,0 +1,110 @@
+---
+import { siteConfig } from "~/data/site";
+---
+
+<section id="sobre" class="wrap">
+  <div class="about-grid">
+    <div class="portrait reveal">
+      <div class="ph">[ foto · retrato 4:5 ]</div>
+    </div>
+    <div class="about-copy">
+      <span class="eyebrow reveal">01 — Sobre mí</span>
+      <h2 class="display reveal about-title" data-d="1">
+        Ingeniero de producto que disfruta tanto el <em>pixel</em> como la <em
+          >infra</em
+        >.
+      </h2>
+      <p class="reveal" data-d="1">
+        Llevo <span class="hl">{siteConfig.yearsExp} años</span> diseñando y construyendo
+        aplicaciones web y móviles end-to-end. Me muevo cómodo entre un componente
+        de UI delicado y una arquitectura serverless que escala sin despeinarse.
+      </p>
+      <p class="reveal" data-d="2">
+        Hoy busco <span class="hl">proyectos freelance</span> y un <span
+          class="hl">equipo</span
+        > donde el craft importe. Si lo que lees aquí conecta, hablemos.
+      </p>
+      <div class="stat-row">
+        {
+          siteConfig.stats.map((s, i) => (
+            <div class="stat reveal" data-d={i + 1}>
+              <div class="n">
+                <span data-count={s.value}>0</span>
+                {s.suffix}
+              </div>
+              <div class="l">{s.label}</div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .portrait .ph {
+    position: absolute;
+    inset: 0;
+  }
+  .about-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin: 1rem 0 1.6rem;
+  }
+  .about-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .about-copy p {
+    font-size: clamp(1.05rem, 1.9vw, 1.4rem);
+    line-height: 1.55;
+    color: var(--fg);
+    margin-bottom: 1.3rem;
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+  .about-copy p .hl {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .stat-row {
+    display: flex;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    margin-top: 2.4rem;
+    flex-wrap: wrap;
+  }
+  .stat .n {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat .l {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .portrait {
+      max-width: 380px;
+    }
+  }
+</style>

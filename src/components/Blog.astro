@@ -1,0 +1,110 @@
+---
+import { posts } from "~/data/posts";
+---
+
+<section id="blog" class="blog-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="reveal display">Escritos<br />& notas</h2>
+      <span class="idx reveal">05 — pensando en voz alta</span>
+    </div>
+    <div class="blog-grid">
+      {
+        posts.map((p, i) => (
+          <article class="post reveal" data-d={i}>
+            <div class="top">
+              <span class="cat">{p.category}</span>
+              <span class="date">{p.date}</span>
+            </div>
+            <h3>{p.title}</h3>
+            <p>{p.excerpt}</p>
+            <a class="read" href={p.href}>
+              Leer →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .blog-section {
+    background: var(--bg-2);
+    border-block: 1px solid var(--line);
+  }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+  }
+  .post {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 1.6rem;
+    background: var(--card);
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.3s,
+      background 0.3s;
+  }
+  .post:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+  }
+  .post .cat {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .post .date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .post .top {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: auto;
+  }
+  .post h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.05;
+    margin: 1.5rem 0 0.7rem;
+    letter-spacing: -0.01em;
+  }
+  .post p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .post .read {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--fg);
+    margin-top: 1.2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition:
+      gap 0.3s,
+      color 0.3s;
+  }
+  .post:hover .read {
+    gap: 0.8rem;
+    color: var(--accent);
+  }
+  @media (max-width: 860px) {
+    .blog-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

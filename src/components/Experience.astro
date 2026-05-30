@@ -1,0 +1,90 @@
+---
+import { experience } from "~/data/experience";
+---
+
+<section id="experiencia" class="wrap">
+  <div class="section-head">
+    <h2 class="reveal display">Trayectoria</h2>
+    <span class="idx reveal">04 — dónde he construido</span>
+  </div>
+  <div class="timeline">
+    {
+      experience.map((e) => (
+        <div class="tl-item reveal">
+          <div class="when">{e.period}</div>
+          <div>
+            <h3>{e.title}</h3>
+            <div class="co">{e.company}</div>
+            <p>{e.description}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .timeline {
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1px;
+    background: var(--line);
+  }
+  .tl-item {
+    position: relative;
+    padding-left: 2.4rem;
+    padding-block: 1.5rem;
+    display: grid;
+    grid-template-columns: 0.5fr 1.5fr;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .tl-item:last-child {
+    border-bottom: none;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: 2rem;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tl-item .when {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .tl-item h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    margin-bottom: 0.3rem;
+  }
+  .tl-item .co {
+    color: var(--accent);
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+  }
+  .tl-item p {
+    color: var(--muted);
+    max-width: 52ch;
+    text-wrap: pretty;
+  }
+  @media (max-width: 680px) {
+    .tl-item {
+      grid-template-columns: 1fr;
+      gap: 0.4rem;
+    }
+  }
+</style>

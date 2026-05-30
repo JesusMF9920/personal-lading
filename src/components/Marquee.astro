@@ -1,0 +1,55 @@
+---
+import { siteConfig } from "~/data/site";
+
+const items = siteConfig.marquee;
+---
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    {items.map((t) => <span>{t}</span>)}
+  </div>
+  <div class="marquee-track">
+    {items.map((t) => <span>{t}</span>)}
+  </div>
+</div>
+
+<style>
+  .marquee {
+    border-block: 1px solid var(--line);
+    padding-block: 1.3rem;
+    overflow: hidden;
+    display: flex;
+    gap: 3rem;
+    background: var(--bg-2);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    white-space: nowrap;
+    animation: marq 28s linear infinite;
+    flex-shrink: 0;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marq {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  .marquee-track span {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.3rem, 3vw, 2.2rem);
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 3rem;
+  }
+  .marquee-track span::after {
+    content: "✦";
+    color: var(--accent);
+    font-size: 0.8em;
+  }
+</style>

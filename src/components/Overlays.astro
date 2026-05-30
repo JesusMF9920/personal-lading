@@ -1,0 +1,77 @@
+---
+// Elementos fijos globales: barra de progreso, cursor custom y toast de copiado.
+---
+
+<div class="progress"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="copy-toast"></div>
+
+<style>
+  .cursor-dot,
+  .cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+  }
+  .cursor-dot {
+    width: 7px;
+    height: 7px;
+    background: #fff;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #fff;
+    transform: translate(-50%, -50%);
+    transition:
+      width 0.25s,
+      height 0.25s,
+      background 0.25s,
+      border-color 0.25s;
+  }
+  .cursor-ring.is-hover {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+  @media (hover: none), (max-width: 760px) {
+    .cursor-dot,
+    .cursor-ring {
+      display: none;
+    }
+  }
+
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    z-index: 9999;
+    width: 0;
+  }
+
+  .copy-toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(150%);
+    background: var(--fg);
+    color: var(--bg);
+    padding: 0.8rem 1.4rem;
+    border-radius: 99px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    z-index: 9999;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .copy-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+</style>

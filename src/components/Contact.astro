@@ -1,0 +1,92 @@
+---
+import { siteConfig } from "~/data/site";
+
+const { email, socials, cvUrl } = siteConfig;
+---
+
+<section id="contacto" class="wrap contact">
+  <span class="eyebrow reveal contact-eyebrow">06 — Contacto</span>
+  <div class="big reveal" data-d="1">
+    ¿Construimos<br />algo <a href="#" data-copy={email}>juntos?</a>
+  </div>
+  <div class="contact-actions reveal" data-d="2">
+    <a href="#" class="btn btn-primary" data-magnetic="0.3" data-copy={email}
+      >Copiar email <span class="arr">✦</span></a
+    >
+    <a href={cvUrl} class="btn btn-ghost" data-magnetic="0.3" download
+      >Descargar CV <span class="arr">↓</span></a
+    >
+  </div>
+  <div class="socials reveal" data-d="3">
+    {socials.map((s) => <a href={s.href}>{s.label}</a>)}
+    <a href="#" data-copy={email}>{email}</a>
+  </div>
+</section>
+
+<style>
+  .contact {
+    text-align: center;
+  }
+  .contact-eyebrow {
+    justify-content: center;
+    display: flex;
+  }
+  .big {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 9vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin-bottom: 2rem;
+  }
+  .big a {
+    color: var(--accent);
+    position: relative;
+    white-space: nowrap;
+  }
+  .big a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.08em;
+    width: 100%;
+    height: 0.06em;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .big a:hover::after {
+    transform: scaleX(1);
+  }
+  .contact-actions {
+    display: flex;
+    gap: 0.9rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .socials {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .socials a {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    color: var(--muted);
+    transition:
+      color 0.3s,
+      border-color 0.3s,
+      transform 0.3s;
+  }
+  .socials a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+</style>

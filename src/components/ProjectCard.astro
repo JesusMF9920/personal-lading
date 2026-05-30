@@ -1,0 +1,161 @@
+---
+import type { Project } from "~/data/types";
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const mediaNum = String(index + 1).padStart(2, "0");
+---
+
+<article class="project reveal">
+  <div class="project-media">
+    <div class="ph">[ captura · proyecto {mediaNum} · 16:11 ]</div>
+    <span class="num">{project.id}</span>
+  </div>
+  <div class="project-body">
+    <h3>{project.title}</h3>
+    <div class="role-tag">{project.role}</div>
+    <p>{project.description}</p>
+    <div class="tags">
+      {project.tags.map((t) => <span class="tag">{t}</span>)}
+    </div>
+    <div class="project-links">
+      {project.links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </div>
+  </div>
+</article>
+
+<style>
+  .project {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--card);
+    transition:
+      border-color 0.4s,
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .project:nth-child(even) {
+    grid-template-columns: 1fr 1.1fr;
+  }
+  .project:nth-child(even) .project-media {
+    order: 2;
+  }
+  .project:hover {
+    border-color: var(--accent);
+  }
+  .project-media {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+  }
+  .project-media .ph {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .project:hover .project-media .ph {
+    transform: scale(1.05);
+  }
+  .project-media .num {
+    position: absolute;
+    top: 1.1rem;
+    left: 1.2rem;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: color-mix(in oklab, var(--card) 80%, transparent);
+    backdrop-filter: blur(6px);
+    padding: 0.3rem 0.7rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+  }
+  .project-body {
+    padding: clamp(1.6rem, 3vw, 2.6rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .project-body h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3vw, 2.3rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.8rem;
+  }
+  .project-body .role-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.08em;
+  }
+  .project-body p {
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.55;
+    margin-bottom: 1.4rem;
+    max-width: 42ch;
+    text-wrap: pretty;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.6rem;
+  }
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 99px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .project:hover .tag {
+    border-color: color-mix(in oklab, var(--accent) 40%, var(--line));
+  }
+  .project-links {
+    display: flex;
+    gap: 1.2rem;
+  }
+  .project-links a {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--fg);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition:
+      color 0.3s,
+      border-color 0.3s;
+  }
+  .project-links a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .project,
+    .project:nth-child(even) {
+      grid-template-columns: 1fr;
+    }
+    .project:nth-child(even) .project-media {
+      order: 0;
+    }
+  }
+</style>

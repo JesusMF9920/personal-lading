@@ -1,0 +1,31 @@
+---
+import { siteConfig } from "~/data/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap">
+  <span>© {year} {siteConfig.name} — hecho con calidez ✦</span>
+  <span>Diseñado &amp; construido a mano · GMT-6</span>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  @media (max-width: 600px) {
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

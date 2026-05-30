@@ -1,0 +1,234 @@
+---
+import { siteConfig } from "~/data/site";
+
+const links = [
+  { href: "#sobre", label: "Sobre mí" },
+  { href: "#proyectos", label: "Proyectos" },
+  { href: "#stack", label: "Stack" },
+  { href: "#experiencia", label: "Experiencia" },
+  { href: "#blog", label: "Blog" },
+  { href: "#contacto", label: "Contacto" },
+];
+---
+
+<nav class="top">
+  <a href="#top" class="brand"><span class="blip"></span>{siteConfig.name}</a>
+  <div class="nav-links">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </div>
+  <div class="nav-actions">
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+      <svg
+        class="sun"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        ><circle cx="12" cy="12" r="4"></circle><path
+          d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+        ></path></svg
+      >
+      <svg
+        class="moon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        ><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg
+      >
+    </button>
+    <button
+      class="nav-term"
+      data-open-terminal
+      aria-label="Modo dev (terminal)"
+      title="Modo dev · tecla ~">&gt;_</button
+    >
+    <button class="menu-btn" aria-label="Menú">
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+      >
+    </button>
+  </div>
+</nav>
+
+<style>
+  nav.top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+    transition:
+      background 0.4s,
+      backdrop-filter 0.4s,
+      border-color 0.4s,
+      padding 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  nav.top.scrolled {
+    background: color-mix(in oklab, var(--bg) 75%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.75rem;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .brand .blip {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent);
+    animation: blip 2.4s infinite;
+  }
+  @keyframes blip {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 60%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 6px transparent;
+    }
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    padding: 0.5rem 0.85rem;
+    border-radius: 99px;
+    color: var(--muted);
+    transition:
+      color 0.25s,
+      background 0.25s;
+    position: relative;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--fg);
+  }
+  .nav-links a.active {
+    background: var(--bg-3);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .theme-toggle {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--fg);
+    transition:
+      transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.3s,
+      background 0.3s;
+  }
+  .theme-toggle:hover {
+    transform: rotate(35deg);
+    border-color: var(--accent);
+  }
+  .theme-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+  .theme-toggle .moon {
+    display: none;
+  }
+  :global([data-theme="dark"]) .theme-toggle .sun {
+    display: none;
+  }
+  :global([data-theme="dark"]) .theme-toggle .moon {
+    display: block;
+  }
+
+  .nav-term {
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition:
+      transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+      border-color 0.3s,
+      color 0.3s;
+  }
+  .nav-term:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .menu-btn {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .nav-links {
+      display: none;
+    }
+    .menu-btn {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--fg);
+    }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      right: clamp(1rem, 4vw, 2.5rem);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.8rem;
+      gap: 0.2rem;
+      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3);
+      min-width: 190px;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import { projects } from "~/data/projects";
+import ProjectCard from "~/components/ProjectCard.astro";
+
+const count = String(projects.length).padStart(2, "0");
+---
+
+<section id="proyectos" class="wrap">
+  <div class="section-head">
+    <h2 class="reveal display">Trabajo<br />seleccionado</h2>
+    <span class="idx reveal">02 — {count} proyectos destacados</span>
+  </div>
+  <div class="projects-list">
+    {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
+  </div>
+</section>
+
+<style>
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.2rem, 2.5vw, 2rem);
+  }
+</style>
